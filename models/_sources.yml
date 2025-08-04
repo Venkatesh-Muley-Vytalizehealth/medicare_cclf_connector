@@ -20,9 +20,8 @@ sources:
         identifier: cclf_8
       - name: beneficiary_xref #CCLF9
         identifier: cclf_9
-      - name: enrollment #custom input  
-      
-        
+      - name: enrollment #custom input
+        identifier: enrollment
       - name: parta_claims_header #CCLF1
         identifier: cclf_1
       - name: parta_claims_revenue_center_detail #CCLF2
