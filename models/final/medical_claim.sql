@@ -10,6 +10,16 @@ with unioned as (
 
     ) }}
 
+),
+
+ranked_claims as(
+    select
+        *,
+        row_number() over (
+            partition by claim_id, claim_line_number
+            order by paid_date desc NULLS LAST, ingest_datetime desc NULLS LAST
+        ) as row_num
+    from unioned
 )
 
 select
@@ -160,4 +170,5 @@ select
     , data_source
     , file_name
     , ingest_datetime
-from unioned
+from ranked_claims
+where row_num = 1
