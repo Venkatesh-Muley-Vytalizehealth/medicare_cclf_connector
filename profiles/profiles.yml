@@ -1,13 +1,11 @@
-default:
-  target: dev
+medicare_cclf_connector:
   outputs:
     dev:
-      type: bigquery
-      method: service-account
-      keyfile: ./creds.json
-      project: "{{ env_var('TUVA_BIGQUERY_PROJECT') }}"
-      dataset: connector
+      catalog: dev
+      schema: cms_cclf
+      host: vytalize-health-cf.cloud.databricks.com
+      http_path: /sql/1.0/warehouses/f4fe00de1736ceca
       threads: 4
-      timeout_seconds: 300
-      location: US
-      priority: interactive
+      token: "{{ env_var('DBT_ENV_SECRET_DEV_SQL_WAREHOUSE_TOKEN') }}"
+      type: databricks
+  target: dev
