@@ -176,3 +176,4 @@ select
     , ingest_datetime
 from deduped
 where row_num = 1
+
