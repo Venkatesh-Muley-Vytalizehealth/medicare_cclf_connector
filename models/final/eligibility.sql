@@ -1,3 +1,4 @@
+
 /* prep address details for concat */
 with demographics as (
 
@@ -136,14 +137,6 @@ with demographics as (
             on demographics.current_bene_mbi_id = enrollment.current_bene_mbi_id
 
 )
-, deduped as(
-    select *, row_number() over(
-      partition by member_id, enrollment_start_date, enrollment_end_date
-      order by ingest_datetime desc Nulls last, file_name desc nulls last
-    ) as row_num
-    from joined
-)
-
 
 select
       person_id
@@ -174,6 +167,4 @@ select
     , data_source
     , file_name
     , ingest_datetime
-from deduped
-where row_num = 1
-
+from joined
